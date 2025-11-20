@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Mint NFT - Bhad{% endblock %}
+
+{% block content %}
+{% if not user.is_authenticated %}
+<div class="mint-container" style="text-align: center; padding: 3rem;">
+    <h2>✨ Mint Your NFT</h2>
+    <p>Create Photo and Music NFTs on the Solana blockchain</p>
+    <div style="margin-top: 2rem;">
+        <p style="font-size: 1.1rem; color: var(--text-light);">Sign in to start minting your NFTs!</p>
+        <div class="cta-buttons">
+            <a href="{% url 'home' %}" class="btn btn-primary">Return to Home</a>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="mint-container">
+    <h2>✨ Create Your NFT</h2>
+    <p>Mint a Photo or Music NFT on the Solana blockchain. It only takes a few minutes!</p>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    
+    <form method="post" enctype="multipart/form-data" class="mint-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="asset">📁 Upload Your Asset</label>
+            <input type="file" id="asset" name="asset" accept="image/*,audio/*" required>
+            <small>Supported: PNG, JPG, MP3, WAV (Max 10MB)</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="name">🏷️ NFT Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Sunset Dreams" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">📝 Description</label>
+            <textarea id="description" name="description" rows="3" placeholder="Tell the story behind your NFT..." required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="type">📂 Content Type</label>
+            <select id="type" name="type" required>
+                <option value="">-- Select Type --</option>
+                <option value="photo">🖼️ Photo</option>
+                <option value="music">🎵 Music</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="paid">💰 Mint Type</label>
+            <select id="paid" name="paid" required onchange="togglePrice()">
+                <option value="false">Free Mint (anyone can collect)</option>
+                <option value="true">Paid Mint (set your price)</option>
+            </select>
+        </div>
+        
+        <div class="form-group" id="price-group" style="display: none;">
+            <label for="price">💵 Price (SOL)</label>
+            <input type="number" id="price" name="price" step="0.01" min="0.01" placeholder="e.g., 0.5">
+            <small>Price per NFT in SOL</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="keypair">🔐 Solana Keypair</label>
+            <input type="file" id="keypair" name="keypair" accept=".json" required>
+            <small>Your secret key file (kept secure, never shared)</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="treasury">💳 Treasury Address (optional)</label>
+            <input type="text" id="treasury" name="treasury" placeholder="Solana public key to receive payments">
+            <small>Leave blank to use your keypair address</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="env">🌐 Network</label>
+            <select id="env" name="env">
+                <option value="devnet">🧪 Devnet (testing, free)</option>
+                <option value="testnet">🏃 Testnet</option>
+                <option value="mainnet-beta">🚀 Mainnet (real SOL)</option>
+            </select>
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">🚀 Mint NFT</button>
+            <a href="{% url 'home' %}" class="btn btn-secondary" style="flex: 1; text-align: center;">Cancel</a>
+        </div>
+    </form>
+    
+    <div class="info-box">
+        <h4>📋 Before You Mint:</h4>
+        <ul>
+            <li>✅ Ensure your Solana wallet has enough SOL for transaction fees (~0.001 SOL)</li>
+            <li>✅ Testing on devnet? Use <code>solana airdrop 2</code> to get free SOL</li>
+            <li>✅ Keep your keypair file safe and never share it publicly</li>
+            <li>✅ File must be under 10MB in size</li>
+            <li>✅ Your NFT will be stored on decentralized IPFS and Arweave networks</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function togglePrice() {
+        const paid = document.getElementById('paid').value === 'true';
+        document.getElementById('price-group').style.display = paid ? 'block' : 'none';
+    }
+</script>
+{% endif %}
+{% endblock %}

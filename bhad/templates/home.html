@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Bhad NFT Minting Platform{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <h2>Welcome to Bhad</h2>
+    <p>Create and share your Photo and Music NFTs on the Solana blockchain</p>
+    
+    <div class="cta-buttons">
+        <a href="{% url 'mint' %}" class="btn btn-primary">Start Minting</a>
+        <a href="{% url 'about' %}" class="btn btn-secondary">Learn More</a>
+    </div>
+    
+    <section class="features">
+        <h3>Why Choose Bhad?</h3>
+        <ul>
+            <li>✨ <strong>Photo NFTs</strong><br/>Mint beautiful photography as free or paid NFTs</li>
+            <li>🎵 <strong>Music NFTs</strong><br/>Share your music with royalty tracking on-chain</li>
+            <li>⛓️ <strong>Solana Blockchain</strong><br/>Fast, low-cost transactions on Solana network</li>
+            <li>🔐 <strong>Secure Ownership</strong><br/>Your NFTs are yours forever on immutable ledger</li>
+            <li>💰 <strong>Set Your Prices</strong><br/>Control pricing and earn royalties from sales</li>
+            <li>🌐 <strong>Decentralized Storage</strong><br/>Assets stored on IPFS and Arweave networks</li>
+        </ul>
+    </section>
+</div>
+{% endblock %}

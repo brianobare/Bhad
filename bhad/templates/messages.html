@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages - Bhad{% endblock %}
+
+{% block content %}
+{% if is_authenticated == False %}
+<div class="messages-container">
+    <div style="text-align: center; padding: 3rem;">
+        <h2>💬 Messages</h2>
+        <p>Sign in to view and send messages to other creators</p>
+        <div style="margin-top: 2rem;">
+            <p>Messages are coming soon! Create an account to stay connected with the Bhad community.</p>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="messages-container">
+    <div class="conversations-list">
+        <h3>💬 Conversations</h3>
+        <div class="conversation-item active">
+            <strong>👤 Alice</strong>
+            <p>Last: Hey, love your NFT!</p>
+        </div>
+        <div class="conversation-item">
+            <strong>👤 Bob</strong>
+            <p>Last: Interested in collaborating</p>
+        </div>
+        <div class="conversation-item">
+            <strong>👤 Charlie</strong>
+            <p>Last: Can you mint music NFTs?</p>
+        </div>
+    </div>
+    
+    <div class="chat-area">
+        <h3>💭 Chat with Alice</h3>
+        <div class="message-list">
+            <div class="message received">
+                <p>Hey, I really loved your latest photo NFT! 🎨</p>
+                <small>2:30 PM</small>
+            </div>
+            <div class="message received">
+                <p>Would you be interested in a collaboration?</p>
+                <small>2:31 PM</small>
+            </div>
+            <div class="message sent">
+                <p>Thanks! I'd be interested. Tell me more!</p>
+                <small>2:35 PM</small>
+            </div>
+            <div class="message received">
+                <p>Great! I was thinking we could create a series together...</p>
+                <small>2:36 PM</small>
+            </div>
+        </div>
+        
+        <div class="message-input">
+            <input type="text" placeholder="Type your message..." id="msgInput">
+            <button class="btn btn-primary">➤ Send</button>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

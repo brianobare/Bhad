@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Bhad{% endblock %}
+
+{% block content %}
+{% if not profile_user %}
+<div class="profile-container" style="text-align: center; padding: 3rem;">
+    <h2>👤 My Profile</h2>
+    <p>Sign in to view your profile, NFTs, and statistics</p>
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'home' %}" class="btn btn-primary">Return to Home</a>
+    </div>
+</div>
+{% else %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-info">
+            <h2>Your Creator Profile</h2>
+            <p><strong>@creator_name</strong></p>
+            <p>🎨 Digital Creator | 🌟 NFT Artist</p>
+            <p>Welcome to your Bhad profile. Here you can manage your NFTs, view your stats, and connect with the community.</p>
+        </div>
+    </div>
+    
+    <div class="profile-stats">
+        <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">NFTs Minted</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Followers</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">⬡ 0</div>
+            <div class="stat-label">Total Value (SOL)</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Collections</div>
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; margin: 2rem 0; flex-wrap: wrap;">
+        <button class="btn btn-primary" style="flex: 1; min-width: 150px;">✏️ Edit Profile</button>
+        <button class="btn btn-secondary" style="flex: 1; min-width: 150px;">📤 Share Profile</button>
+        <a href="{% url 'messages' %}" class="btn btn-secondary" style="flex: 1; min-width: 150px; text-decoration: none; text-align: center;">💬 Messages</a>
+    </div>
+    
+    <div class="nft-gallery">
+        <h3>🖼️ Your NFT Collection</h3>
+        <div class="nft-grid">
+            <div class="nft-card">
+                <img src="https://via.placeholder.com/200?text=Start+Minting" alt="NFT">
+                <div class="nft-card-info">
+                    <h4>No NFTs Yet</h4>
+                    <p>Visit the <a href="{% url 'mint' %}" style="color: var(--primary); text-decoration: none;">Mint page</a> to create your first NFT!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

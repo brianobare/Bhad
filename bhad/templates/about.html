@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}About - Bhad{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <h2>📖 About Bhad</h2>
+    <p>Bhad is a decentralized NFT minting platform built on the Solana blockchain. Our mission is to make NFT creation simple, affordable, and accessible to creators everywhere.</p>
+    
+    <h3>Why Solana? ⛓️</h3>
+    <ul>
+        <li>⚡ <strong>Fast:</strong> Transactions confirm in seconds</li>
+        <li>💰 <strong>Low Cost:</strong> Minimal transaction fees (~0.00001 SOL)</li>
+        <li>📈 <strong>Scalable:</strong> Handle millions of transactions</li>
+        <li>🌱 <strong>Green:</strong> Energy-efficient proof-of-stake consensus</li>
+    </ul>
+    
+    <h3>How It Works 🚀</h3>
+    <ol>
+        <li>Upload your photo or music file</li>
+        <li>Add metadata (name, description, creator info)</li>
+        <li>Choose free or paid mint</li>
+        <li>Sign with your Solana wallet</li>
+        <li>NFT appears on-chain instantly!</li>
+    </ol>
+    
+    <h3>Our Mission 🎯</h3>
+    <p>We believe creators should have full control over their digital assets. By leveraging Solana's speed and efficiency, Bhad enables anyone to mint NFTs without the typical barriers of cost, complexity, or gatekeeping.</p>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{% url 'home' %}" class="btn btn-primary">← Back to Home</a>
+        <a href="{% url 'mint' %}" class="btn btn-secondary">Start Creating →</a>
+    </div>
+</div>
+{% endblock %}
